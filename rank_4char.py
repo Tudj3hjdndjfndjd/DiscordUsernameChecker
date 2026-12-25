@@ -29,10 +29,9 @@ Heuristics used (all deterministic, all offline):
   * sequential runs (abcd, 1234, dcba, 9876)         -> likely TAKEN
   * keyboard-row patterns (qwer, asdf, zxcv)         -> likely TAKEN
   * numbers that are years (1900-2100) or end in 00  -> likely TAKEN
-  * everything else is ranked by character rarity
-    (English letter frequencies; digits treated as
-     mildly rare) — rarer combination => pushed to
-     the front of likely_free.txt
+  * everything else is ranked with digit-containing names FIRST (letters-only
+    handles are far more likely to already be registered), then by character
+    rarity (English letter frequencies) within each group
 """
 
 from __future__ import annotations
@@ -105,7 +104,8 @@ def main() -> None:
     print(f"Loaded {len(words):,} 4-letter dictionary words")
 
     taken: list[str] = []
-    free: list[tuple[float, str]] = []
+    letter_only: list[tuple[float, str]] = []   # ranked group 2 (letters only)
+    with_digits: list[tuple[float, str]] = []   # ranked group 1 (has >=1 digit)
     total = 0
     with NAMES.open("r", encoding="utf-8") as fh:
         for line in fh:
@@ -115,10 +115,16 @@ def main() -> None:
             total += 1
             if is_likely_taken(name, words):
                 taken.append(name)
+            elif any(ch.isdigit() for ch in name):
+                with_digits.append((unusualness(name), name))
             else:
-                free.append((unusualness(name), name))
+                letter_only.append((unusualness(name), name))
 
-    free.sort(key=lambda t: t[0], reverse=True)  # rarest first
+    # Letter-only 4-char handles are far more likely to already be taken, so
+    # digit-containing names always come first; each group is sorted by rarity.
+    with_digits.sort(key=lambda t: t[0], reverse=True)
+    letter_only.sort(key=lambda t: t[0], reverse=True)
+    free = with_digits + letter_only  # group 1 first, group 2 after
 
     OUT_TAKEN.write_text("\n".join(taken) + ("\n" if taken else ""), encoding="utf-8")
     with OUT_FREE.open("w", encoding="utf-8") as fh:
@@ -130,6 +136,8 @@ def main() -> None:
 
     print(f"Total candidates     : {total:,}")
     print(f"Likely taken (skip)  : {len(taken):,}  -> {OUT_TAKEN.name}")
+    print(f"With digits (first)  : {len(with_digits):,}")
+    print(f"Letter-only (after)  : {len(letter_only):,}")
     print(f"Likely free (ranked) : {len(free):,}  -> {OUT_FREE.name}")
     print(f"Top 1000 likely free : {OUT_TOP.name}")
     print("Sample (top of likely_free):")

@@ -106,8 +106,9 @@ python3 rank_4char.py
 
 This reads `data/names_to_check.txt` and writes:
 
-- `data/likely_free.txt` — candidates least likely to be taken, rarest
-  combination first (1.67M entries)
+- `data/likely_free.txt` — candidates least likely to be taken. Names containing at
+  least one digit come first (letters-only 4-char handles are far more likely to be
+  registered); each group is sorted rarest combination first (1.67M entries)
 - `data/top_1000_likely_free.txt` — the very best 1000 (q/z/x/j-heavy names)
 - `data/likely_taken.txt` — 4-letter dictionary words, all-same-char names,
   sequential runs, keyboard rows and year-like numbers most likely to be taken
