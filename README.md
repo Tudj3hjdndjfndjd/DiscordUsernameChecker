@@ -62,6 +62,64 @@ Or: `./run.sh` (macOS/Linux only) — the wizard handles everything.
 
 ---
 
+## 🔤 4-Character Alphanumeric Sweep (letters + numbers only)
+
+A common goal is to grab a short, clean 4‑character handle made of **only `a–z` and `0–9`**
+(no underscores, no dots). This repo's wizard only ever *samples* 50k random names
+for length 4, so it can't guarantee it covered the whole space. Use the dedicated
+generator instead — it produces the **complete** set:
+
+```bash
+# Generate the full list: 36^4 = 1,679,616 valid candidates
+python3 generate_4char.py
+
+# ...or split into 100k-line batch files (data/names/names_001.txt ...)
+python3 generate_4char.py --chunk 100000
+```
+
+The list is written to `data/names_to_check.txt` (git‑ignored, reproducible). Every
+entry is exactly 4 chars from `a–z0–9`, so all pass Discord's client‑side rules.
+
+Then run the checker (wizard lets you add proxies and point at the file):
+
+```bash
+python3 checker.py            # wizard → proxies → (f)ile → data/names_to_check.txt
+# or, after a first run saved your config:
+python3 checker.py --no-wizard
+```
+
+Available usernames are streamed to **`results/hits.txt`** as they're found.
+
+> ⚠️ **Proxyless is not realistic for the full list.** At ~1 req/s it would take
+> ~19 days to check all 1.68M names. With a good proxy pool the checker does
+> 500–1000+ RPS (≈ 30 min for the whole set). Use the wizard's proxy step
+> (file / paste / free scrape) before starting.
+
+### Ranking candidates by likelihood of being taken (no network)
+
+If you want the names that are *least likely to already be registered* (e.g. to
+minimise API calls), rank the whole space offline:
+
+```bash
+python3 rank_4char.py
+```
+
+This reads `data/names_to_check.txt` and writes:
+
+- `data/likely_free.txt` — candidates least likely to be taken. Names containing at
+  least one digit come first (letters-only 4-char handles are far more likely to be
+  registered); each group is sorted rarest combination first (1.67M entries)
+- `data/top_1000_likely_free.txt` — the very best 1000 (q/z/x/j-heavy names)
+- `data/likely_taken.txt` — 4-letter dictionary words, all-same-char names,
+  sequential runs, keyboard rows and year-like numbers most likely to be taken
+
+> ⚠️ This is a **statistical heuristic, not a verification.** Only Discord's API
+> can say for sure whether a name is free. The ranking just moves the most
+> promising names to the front of the checking order. `data/english_4letter.txt`
+> is vendored from https://github.com/dwyl/english-words (MIT) for offline use.
+
+---
+
 ## 🖥️ Live Dashboard
 
 ```
