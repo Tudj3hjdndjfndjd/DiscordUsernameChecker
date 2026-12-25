@@ -14,3 +14,6 @@ build/
 dist/
 *.spec
 build.sh
+data/likely_free.txt
+data/likely_taken.txt
+data/top_1000_likely_free.txt

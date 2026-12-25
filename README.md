@@ -95,6 +95,28 @@ Available usernames are streamed to **`results/hits.txt`** as they're found.
 > 500–1000+ RPS (≈ 30 min for the whole set). Use the wizard's proxy step
 > (file / paste / free scrape) before starting.
 
+### Ranking candidates by likelihood of being taken (no network)
+
+If you want the names that are *least likely to already be registered* (e.g. to
+minimise API calls), rank the whole space offline:
+
+```bash
+python3 rank_4char.py
+```
+
+This reads `data/names_to_check.txt` and writes:
+
+- `data/likely_free.txt` — candidates least likely to be taken, rarest
+  combination first (1.67M entries)
+- `data/top_1000_likely_free.txt` — the very best 1000 (q/z/x/j-heavy names)
+- `data/likely_taken.txt` — 4-letter dictionary words, all-same-char names,
+  sequential runs, keyboard rows and year-like numbers most likely to be taken
+
+> ⚠️ This is a **statistical heuristic, not a verification.** Only Discord's API
+> can say for sure whether a name is free. The ranking just moves the most
+> promising names to the front of the checking order. `data/english_4letter.txt`
+> is vendored from https://github.com/dwyl/english-words (MIT) for offline use.
+
 ---
 
 ## 🖥️ Live Dashboard
