@@ -62,6 +62,41 @@ Or: `./run.sh` (macOS/Linux only) — the wizard handles everything.
 
 ---
 
+## 🔤 4-Character Alphanumeric Sweep (letters + numbers only)
+
+A common goal is to grab a short, clean 4‑character handle made of **only `a–z` and `0–9`**
+(no underscores, no dots). This repo's wizard only ever *samples* 50k random names
+for length 4, so it can't guarantee it covered the whole space. Use the dedicated
+generator instead — it produces the **complete** set:
+
+```bash
+# Generate the full list: 36^4 = 1,679,616 valid candidates
+python3 generate_4char.py
+
+# ...or split into 100k-line batch files (data/names/names_001.txt ...)
+python3 generate_4char.py --chunk 100000
+```
+
+The list is written to `data/names_to_check.txt` (git‑ignored, reproducible). Every
+entry is exactly 4 chars from `a–z0–9`, so all pass Discord's client‑side rules.
+
+Then run the checker (wizard lets you add proxies and point at the file):
+
+```bash
+python3 checker.py            # wizard → proxies → (f)ile → data/names_to_check.txt
+# or, after a first run saved your config:
+python3 checker.py --no-wizard
+```
+
+Available usernames are streamed to **`results/hits.txt`** as they're found.
+
+> ⚠️ **Proxyless is not realistic for the full list.** At ~1 req/s it would take
+> ~19 days to check all 1.68M names. With a good proxy pool the checker does
+> 500–1000+ RPS (≈ 30 min for the whole set). Use the wizard's proxy step
+> (file / paste / free scrape) before starting.
+
+---
+
 ## 🖥️ Live Dashboard
 
 ```
