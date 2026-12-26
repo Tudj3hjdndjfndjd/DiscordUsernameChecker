@@ -1,0 +1,38 @@
+name: Lean verification
+
+on: [push, workflow_dispatch]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and check RelativeIdentity.lean
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean-check
+          build: true
+          test: false
+          lint: false
+
+      - name: Experiments on absoluteness of type-identity
+        run: |
+          cd lean-check
+          echo "=== experiments.lean ==="
+          lake env lean experiments.lean && echo "experiments: COMPILES" || echo "experiments: FAILED"
+          echo "=== probe D: cases on Unit = Bool ==="
+          printf 'example : Not (Unit = Bool) := by\n  intro h\n  cases h\n' > /tmp/probeD.lean
+          lean /tmp/probeD.lean && echo "probe D: COMPILES" || echo "probe D: FAILED"
+          echo "=== probe F: nomatch on Unit = Bool ==="
+          printf 'example : Not (Unit = Bool) := fun h => nomatch h\n' > /tmp/probeF.lean
+          lean /tmp/probeF.lean && echo "probe F: COMPILES" || echo "probe F: FAILED"
+          echo "=== probe E: decide on Unit = Bool ==="
+          printf 'example : Not (Unit = Bool) := by\n  decide\n' > /tmp/probeE.lean
+          lean /tmp/probeE.lean && echo "probe E: COMPILES" || echo "probe E: FAILED"
+        continue-on-error: true
+
+      - name: Axiom footprint
+        run: |
+          cd lean-check
+          lake env lean RelativeIdentity.lean

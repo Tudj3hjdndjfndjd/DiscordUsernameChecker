@@ -16,3 +16,6 @@ dist/
 build.sh
 data/likely_free.txt
 data/likely_taken.txt
+
+# Lean artifacts
+.lake/

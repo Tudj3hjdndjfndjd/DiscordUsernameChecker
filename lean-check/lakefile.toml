@@ -1,0 +1,6 @@
+name = "RelativeIdentity"
+version = "0.1.0"
+defaultTargets = ["RelativeIdentity"]
+
+[[lean_lib]]
+name = "RelativeIdentity"
