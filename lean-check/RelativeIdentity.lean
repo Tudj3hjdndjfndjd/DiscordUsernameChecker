@@ -27,6 +27,12 @@ Reproduce with:  `lake build`  (or `lean RelativeIdentity.lean`)
 
 set_option autoImplicit false
 
+-- `κ` below ranges over universes of any level: criteria may compare images
+-- in ordinary types (`Type`), in propositions (`Prop`), or in higher
+-- universes. Lean rejected the first draft's `κ : Type` for `ElT : UCode → Type`
+-- (whose codomain lives one universe up); see the paper, §5.
+universe u v
+
 /-! ## 1. Sortals: criteria of identity
 
 Geach's `x =_f y` — "x is the same *f* as y" — takes a **sortal** `f`
@@ -51,15 +57,15 @@ same iff they have the same `δ`-image. This formalizes the slideshow's
 shorthand "2 things are equal iff δ", and makes the lens reading precise:
 a criterion *is* a lens, and relative identity is sameness-of-image under
 the lens. -/
-def criterionOf {ι κ : Type} (δ : ι → κ) : Sortal ι where
+def criterionOf {ι : Type u} {κ : Sort v} (δ : ι → κ) : Sortal ι where
   rel x y := δ x = δ y
-  refl' x := rfl
+  refl' _x := rfl
   symm' h := h.symm
   trans' h₁ h₂ := h₁.trans h₂
 
 /-- "2 things are equal iff δ": relative identity under a lens `δ` is
 exactly sameness of the `δ`-image. -/
-theorem same_iff_delta {ι κ : Type} (δ : ι → κ) (x y : ι) :
+theorem same_iff_delta {ι : Type u} {κ : Sort v} (δ : ι → κ) (x y : ι) :
     (x =[criterionOf δ] y) ↔ (δ x = δ y) := Iff.rfl
 
 /-- Absolute identity entails relative identity, for *every* criterion:
@@ -117,10 +123,19 @@ theorem same_writing_not_same_ink :
   · intro h
     exact left_not_right h
 
-/-- On this model "same ink" coincides with absolute identity, while
-"same writing" is strictly coarser: the sortals genuinely differ. -/
-theorem sameInk_iff_eq (x y : Copy) : (x =[sameInk] y) ↔ x = y :=
+/-- Relative identity under `sameInk` is sameness of the `inkOf`-image
+(definitional). -/
+theorem sameInk_iff_eq (x y : Copy) : (x =[sameInk] y) ↔ inkOf x = inkOf y :=
   same_iff_delta inkOf x y
+
+/-- On this model "same ink" coincides with absolute identity — but note
+that this coincidence is *not* definitional: it holds because `inkOf` is
+injective on `Copy` (here: by enumeration). The first draft of this
+development claimed the coincidence definitionally and Lean rejected it;
+see the paper, §5. -/
+theorem sameInk_coincides_with_identity (x y : Copy) :
+    (x =[sameInk] y) ↔ x = y :=
+  Iff.trans (sameInk_iff_eq x y) (by cases x <;> cases y <;> decide)
 
 /-- Hence the two criteria are not interchangeable. -/
 theorem criteria_differ :
@@ -243,7 +258,7 @@ trick: transporting a `Unit`-inhabitant along a hypothetical
 theorem extension_not_degenerate :
     ¬(UCode.codeT =[sameExtension] UCode.codeF) := by
   intro h
-  have h' : ElT UCode.codeT = ElT UCode.codeF := h
+  have h' : ElT UCode.codeT = ElT UCode.codeF := by exact h
   exact Empty.elim (Eq.mp h' Unit.unit)
 
 /-- **Leibniz substitutivity fails for relatively-identical types**: the
@@ -288,6 +303,8 @@ axiom-free (no Classical.choice, no propext, no Quot.sound). -/
 
 #print axioms same_writing_not_same_ink
 #print axioms substitutivity_fails_outside
+#print axioms sameInk_coincides_with_identity
+#print axioms criteria_differ
 #print axioms socrates_retypes
 #print axioms lenses_disagree
 #print axioms identity_of_types_not_absolute

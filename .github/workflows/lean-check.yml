@@ -25,8 +25,10 @@ jobs:
           } 2>&1 | tee build.log
 
       - name: Experiments and probes
+        if: always()
         run: |
           cd lean-check
+          set +e
           {
             echo "\$ lake env lean experiments.lean"
             lake env lean experiments.lean
@@ -49,8 +51,10 @@ jobs:
           } 2>&1 | tee experiments.log
 
       - name: Axiom footprint
+        if: always()
         run: |
           cd lean-check
+          set +e
           { echo "\$ lean --version"
             lean --version
             echo
