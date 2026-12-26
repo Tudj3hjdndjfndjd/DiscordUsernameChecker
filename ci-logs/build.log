@@ -1,0 +1,73 @@
+$ lake build
+info: downloading https://releases.lean-lang.org/lean4/v4.16.0/lean-4.16.0-linux.tar.zst
+info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.16.0
+info: RelativeIdentity: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✖ [2/3] Building RelativeIdentity
+trace: .> LEAN_PATH=././.lake/build/lib LD_LIBRARY_PATH= /home/runner/.elan/toolchains/leanprover--lean4---v4.16.0/bin/lean ././././RelativeIdentity.lean -R ./././. -o ././.lake/build/lib/RelativeIdentity.olean -i ././.lake/build/lib/RelativeIdentity.ilean -c ././.lake/build/ir/RelativeIdentity.c --json
+warning: ././././RelativeIdentity.lean:56:8: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+error: ././././RelativeIdentity.lean:123:2: type mismatch
+  same_iff_delta inkOf x y
+has type
+  (x =[criterionOf inkOf] y) ↔ inkOf x = inkOf y : Prop
+but is expected to have type
+  (x =[sameInk] y) ↔ x = y : Prop
+error: ././././RelativeIdentity.lean:226:48: application type mismatch
+  criterionOf ElT
+argument
+  ElT
+has type
+  UCode → Type : Type 1
+but is expected to have type
+  UCode → ?m.6261 : Type
+error: ././././RelativeIdentity.lean:237:20: application type mismatch
+  And.intro rfl
+argument
+  rfl
+has type
+  ?m.6427 = ?m.6427 : Prop
+but is expected to have type
+  UCode.codeT =[sameExtension] UCode.codeT' : Prop
+error: ././././RelativeIdentity.lean:246:49: type mismatch
+  h
+has type
+  UCode.codeT =[sameExtension] UCode.codeF : Prop
+but is expected to have type
+  ElT UCode.codeT = ElT UCode.codeF : Prop
+error: ././././RelativeIdentity.lean:256:29: application type mismatch
+  And.intro rfl
+argument
+  rfl
+has type
+  ?m.6787 = ?m.6787 : Prop
+but is expected to have type
+  UCode.codeT =[sameExtension] UCode.codeT' : Prop
+error: ././././RelativeIdentity.lean:267:43: application type mismatch
+  criterionOf carrierOf
+argument
+  carrierOf
+has type
+  Ty → Type : Type 1
+but is expected to have type
+  Ty → ?m.7056 : Type
+error: ././././RelativeIdentity.lean:271:3: application type mismatch
+  And.intro rfl
+argument
+  rfl
+has type
+  ?m.7161 = ?m.7161 : Prop
+but is expected to have type
+  Ty.Teacher =[sameCarrier] Ty.Student : Prop
+info: ././././RelativeIdentity.lean:289:0: 'same_writing_not_same_ink' does not depend on any axioms
+info: ././././RelativeIdentity.lean:290:0: 'substitutivity_fails_outside' does not depend on any axioms
+info: ././././RelativeIdentity.lean:291:0: 'socrates_retypes' does not depend on any axioms
+info: ././././RelativeIdentity.lean:292:0: 'lenses_disagree' does not depend on any axioms
+info: ././././RelativeIdentity.lean:293:0: 'identity_of_types_not_absolute' depends on axioms: [sorryAx]
+info: ././././RelativeIdentity.lean:294:0: 'extension_not_degenerate' depends on axioms: [sorryAx]
+info: ././././RelativeIdentity.lean:295:0: 'leibniz_fails_for_types' depends on axioms: [sorryAx]
+info: ././././RelativeIdentity.lean:296:0: 'teacher_student_same_carrier_not_same' depends on axioms: [sorryAx]
+error: Lean exited with code 1
+Some required builds logged failures:
+- RelativeIdentity
+error: build failed

@@ -1,0 +1,7 @@
+$ lake env lean experiments.lean
+experiments.lean:9:0: error: unknown module prefix 'RelativeIdentity'
+
+No directory 'RelativeIdentity' or file 'RelativeIdentity.olean' in the search path entries:
+././.lake/build/lib
+/home/runner/.elan/toolchains/leanprover--lean4---v4.16.0/lib/lean
+/home/runner/.elan/toolchains/leanprover--lean4---v4.16.0/lib/lean
