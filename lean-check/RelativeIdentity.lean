@@ -40,14 +40,14 @@ as its parameter. We model a sortal on a domain `ι` as a criterion of
 identity, i.e. an equivalence relation on `ι`. -/
 
 /-- A **criterion of identity** (a Geach sortal) on a domain `ι`. -/
-structure Sortal (ι : Type) where
+structure Sortal (ι : Type u) where
   rel    : ι → ι → Prop
   refl'  : ∀ x, rel x x
   symm'  : ∀ {x y}, rel x y → rel y x
   trans' : ∀ {x y z}, rel x y → rel y z → rel x z
 
 /-- Geach's relativized identity `x =_f y`. -/
-def Same {ι : Type} (f : Sortal ι) (x y : ι) : Prop := f.rel x y
+def Same {ι : Type u} (f : Sortal ι) (x y : ι) : Prop := f.rel x y
 
 /-- Notation `x =[f] y` — "x is the same *f* as y". -/
 notation:50 x " =[" f "] " y => Same f x y
@@ -70,16 +70,16 @@ theorem same_iff_delta {ι : Type u} {κ : Sort v} (δ : ι → κ) (x y : ι) :
 
 /-- Absolute identity entails relative identity, for *every* criterion:
 if `x` and `y` are absolutely identical, they are the same `f` for all `f`. -/
-theorem Same.of_eq {ι : Type} (f : Sortal ι) {x y : ι} (h : x = y) : x =[f] y := by
+theorem Same.of_eq {ι : Type u} (f : Sortal ι) {x y : ι} (h : x = y) : x =[f] y := by
   subst h
   exact f.refl' _
 
-theorem same_refl {ι : Type} (f : Sortal ι) (x : ι) : x =[f] x := f.refl' x
+theorem same_refl {ι : Type u} (f : Sortal ι) (x : ι) : x =[f] x := f.refl' x
 
-theorem same_symm {ι : Type} {f : Sortal ι} {x y : ι} (h : x =[f] y) : y =[f] x :=
+theorem same_symm {ι : Type u} {f : Sortal ι} {x y : ι} (h : x =[f] y) : y =[f] x :=
   f.symm' h
 
-theorem same_trans {ι : Type} {f : Sortal ι} {x y z : ι} (h₁ : x =[f] y) (h₂ : y =[f] z) :
+theorem same_trans {ι : Type u} {f : Sortal ι} {x y z : ι} (h₁ : x =[f] y) (h₂ : y =[f] z) :
     x =[f] z := f.trans' h₁ h₂
 
 /-! ## 2. The book model: same writing, not the same ink -/
