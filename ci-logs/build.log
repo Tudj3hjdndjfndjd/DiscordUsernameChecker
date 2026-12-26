@@ -5,68 +5,96 @@ info: RelativeIdentity: no previous manifest, creating one from scratch
 info: toolchain not updated; already up-to-date
 ✖ [2/3] Building RelativeIdentity
 trace: .> LEAN_PATH=././.lake/build/lib LD_LIBRARY_PATH= /home/runner/.elan/toolchains/leanprover--lean4---v4.16.0/bin/lean ././././RelativeIdentity.lean -R ./././. -o ././.lake/build/lib/RelativeIdentity.olean -i ././.lake/build/lib/RelativeIdentity.ilean -c ././.lake/build/ir/RelativeIdentity.c --json
-warning: ././././RelativeIdentity.lean:56:8: unused variable `x`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-error: ././././RelativeIdentity.lean:123:2: type mismatch
-  same_iff_delta inkOf x y
-has type
-  (x =[criterionOf inkOf] y) ↔ inkOf x = inkOf y : Prop
-but is expected to have type
-  (x =[sameInk] y) ↔ x = y : Prop
-error: ././././RelativeIdentity.lean:226:48: application type mismatch
-  criterionOf ElT
+error: ././././RelativeIdentity.lean:60:63: application type mismatch
+  Sortal ι
 argument
-  ElT
+  ι
 has type
-  UCode → Type : Type 1
+  Type u : Type (u + 1)
 but is expected to have type
-  UCode → ?m.6261 : Type
-error: ././././RelativeIdentity.lean:237:20: application type mismatch
+  Type : Type 1
+warning: ././././RelativeIdentity.lean:68:8: declaration uses 'sorry'
+warning: ././././RelativeIdentity.lean:105:4: declaration uses 'sorry'
+warning: ././././RelativeIdentity.lean:108:4: declaration uses 'sorry'
+error: ././././RelativeIdentity.lean:111:75: type mismatch
+  rfl
+has type
+  ?m.4002 = ?m.4002 : Prop
+but is expected to have type
+  Copy.left =[sameWriting] Copy.right : Prop
+error: ././././RelativeIdentity.lean:122:4: tactic 'rfl' failed, the left-hand side
+  Copy.left
+is not definitionally equal to the right-hand side
+  Copy.right
+case left
+⊢ Copy.left =[sameWriting] Copy.right
+error: ././././RelativeIdentity.lean:124:25: application type mismatch
+  left_not_right h
+argument
+  h
+has type
+  Copy.left =[sameInk] Copy.right : Prop
+but is expected to have type
+  inkOf Copy.left = inkOf Copy.right : Prop
+warning: ././././RelativeIdentity.lean:128:8: declaration uses 'sorry'
+error: ././././RelativeIdentity.lean:144:52: application type mismatch
+  (h Copy.left Copy.right).mp rfl
+argument
+  rfl
+has type
+  ?m.4735 = ?m.4735 : Prop
+but is expected to have type
+  Copy.left =[sameWriting] Copy.right : Prop
+error: ././././RelativeIdentity.lean:153:39: application type mismatch
   And.intro rfl
 argument
   rfl
 has type
-  ?m.6427 = ?m.6427 : Prop
+  ?m.4999 = ?m.4999 : Prop
+but is expected to have type
+  Copy.left =[sameWriting] Copy.right : Prop
+warning: ././././RelativeIdentity.lean:241:4: declaration uses 'sorry'
+error: ././././RelativeIdentity.lean:252:20: application type mismatch
+  And.intro rfl
+argument
+  rfl
+has type
+  ?m.8177 = ?m.8177 : Prop
 but is expected to have type
   UCode.codeT =[sameExtension] UCode.codeT' : Prop
-error: ././././RelativeIdentity.lean:246:49: type mismatch
+error: ././././RelativeIdentity.lean:261:52: type mismatch
   h
 has type
   UCode.codeT =[sameExtension] UCode.codeF : Prop
 but is expected to have type
   ElT UCode.codeT = ElT UCode.codeF : Prop
-error: ././././RelativeIdentity.lean:256:29: application type mismatch
+error: ././././RelativeIdentity.lean:271:29: application type mismatch
   And.intro rfl
 argument
   rfl
 has type
-  ?m.6787 = ?m.6787 : Prop
+  ?m.8418 = ?m.8418 : Prop
 but is expected to have type
   UCode.codeT =[sameExtension] UCode.codeT' : Prop
-error: ././././RelativeIdentity.lean:267:43: application type mismatch
-  criterionOf carrierOf
-argument
-  carrierOf
-has type
-  Ty → Type : Type 1
-but is expected to have type
-  Ty → ?m.7056 : Type
-error: ././././RelativeIdentity.lean:271:3: application type mismatch
+warning: ././././RelativeIdentity.lean:282:4: declaration uses 'sorry'
+error: ././././RelativeIdentity.lean:286:3: application type mismatch
   And.intro rfl
 argument
   rfl
 has type
-  ?m.7161 = ?m.7161 : Prop
+  ?m.8838 = ?m.8838 : Prop
 but is expected to have type
   Ty.Teacher =[sameCarrier] Ty.Student : Prop
-info: ././././RelativeIdentity.lean:289:0: 'same_writing_not_same_ink' does not depend on any axioms
-info: ././././RelativeIdentity.lean:290:0: 'substitutivity_fails_outside' does not depend on any axioms
-info: ././././RelativeIdentity.lean:291:0: 'socrates_retypes' does not depend on any axioms
-info: ././././RelativeIdentity.lean:292:0: 'lenses_disagree' does not depend on any axioms
-info: ././././RelativeIdentity.lean:293:0: 'identity_of_types_not_absolute' depends on axioms: [sorryAx]
-info: ././././RelativeIdentity.lean:294:0: 'extension_not_degenerate' depends on axioms: [sorryAx]
-info: ././././RelativeIdentity.lean:295:0: 'leibniz_fails_for_types' depends on axioms: [sorryAx]
-info: ././././RelativeIdentity.lean:296:0: 'teacher_student_same_carrier_not_same' depends on axioms: [sorryAx]
+info: ././././RelativeIdentity.lean:304:0: 'same_writing_not_same_ink' depends on axioms: [sorryAx]
+info: ././././RelativeIdentity.lean:305:0: 'substitutivity_fails_outside' depends on axioms: [sorryAx]
+info: ././././RelativeIdentity.lean:306:0: 'sameInk_coincides_with_identity' depends on axioms: [sorryAx]
+info: ././././RelativeIdentity.lean:307:0: 'criteria_differ' depends on axioms: [sorryAx]
+info: ././././RelativeIdentity.lean:308:0: 'socrates_retypes' does not depend on any axioms
+info: ././././RelativeIdentity.lean:309:0: 'lenses_disagree' does not depend on any axioms
+info: ././././RelativeIdentity.lean:310:0: 'identity_of_types_not_absolute' depends on axioms: [sorryAx]
+info: ././././RelativeIdentity.lean:311:0: 'extension_not_degenerate' depends on axioms: [sorryAx]
+info: ././././RelativeIdentity.lean:312:0: 'leibniz_fails_for_types' depends on axioms: [sorryAx]
+info: ././././RelativeIdentity.lean:313:0: 'teacher_student_same_carrier_not_same' depends on axioms: [sorryAx]
 error: Lean exited with code 1
 Some required builds logged failures:
 - RelativeIdentity

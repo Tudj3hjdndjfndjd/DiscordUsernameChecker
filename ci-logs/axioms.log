@@ -2,65 +2,94 @@ $ lean --version
 Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
 
 $ lake env lean RelativeIdentity.lean  (re-run to capture #print axioms)
-RelativeIdentity.lean:56:8: warning: unused variable `x`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-RelativeIdentity.lean:123:2: error: type mismatch
-  same_iff_delta inkOf x y
-has type
-  (x =[criterionOf inkOf] y) ↔ inkOf x = inkOf y : Prop
-but is expected to have type
-  (x =[sameInk] y) ↔ x = y : Prop
-RelativeIdentity.lean:226:48: error: application type mismatch
-  criterionOf ElT
+RelativeIdentity.lean:60:63: error: application type mismatch
+  Sortal ι
 argument
-  ElT
+  ι
 has type
-  UCode → Type : Type 1
+  Type u : Type (u + 1)
 but is expected to have type
-  UCode → ?m.6261 : Type
-RelativeIdentity.lean:237:20: error: application type mismatch
+  Type : Type 1
+RelativeIdentity.lean:68:8: warning: declaration uses 'sorry'
+RelativeIdentity.lean:105:4: warning: declaration uses 'sorry'
+RelativeIdentity.lean:108:4: warning: declaration uses 'sorry'
+RelativeIdentity.lean:111:75: error: type mismatch
+  rfl
+has type
+  ?m.4002 = ?m.4002 : Prop
+but is expected to have type
+  Copy.left =[sameWriting] Copy.right : Prop
+RelativeIdentity.lean:122:4: error: tactic 'rfl' failed, the left-hand side
+  Copy.left
+is not definitionally equal to the right-hand side
+  Copy.right
+case left
+⊢ Copy.left =[sameWriting] Copy.right
+RelativeIdentity.lean:124:25: error: application type mismatch
+  left_not_right h
+argument
+  h
+has type
+  Copy.left =[sameInk] Copy.right : Prop
+but is expected to have type
+  inkOf Copy.left = inkOf Copy.right : Prop
+RelativeIdentity.lean:128:8: warning: declaration uses 'sorry'
+RelativeIdentity.lean:144:52: error: application type mismatch
+  (h Copy.left Copy.right).mp rfl
+argument
+  rfl
+has type
+  ?m.4735 = ?m.4735 : Prop
+but is expected to have type
+  Copy.left =[sameWriting] Copy.right : Prop
+RelativeIdentity.lean:153:39: error: application type mismatch
   And.intro rfl
 argument
   rfl
 has type
-  ?m.6427 = ?m.6427 : Prop
+  ?m.4999 = ?m.4999 : Prop
+but is expected to have type
+  Copy.left =[sameWriting] Copy.right : Prop
+RelativeIdentity.lean:241:4: warning: declaration uses 'sorry'
+RelativeIdentity.lean:252:20: error: application type mismatch
+  And.intro rfl
+argument
+  rfl
+has type
+  ?m.8177 = ?m.8177 : Prop
 but is expected to have type
   UCode.codeT =[sameExtension] UCode.codeT' : Prop
-RelativeIdentity.lean:246:49: error: type mismatch
+RelativeIdentity.lean:261:52: error: type mismatch
   h
 has type
   UCode.codeT =[sameExtension] UCode.codeF : Prop
 but is expected to have type
   ElT UCode.codeT = ElT UCode.codeF : Prop
-RelativeIdentity.lean:256:29: error: application type mismatch
+RelativeIdentity.lean:271:29: error: application type mismatch
   And.intro rfl
 argument
   rfl
 has type
-  ?m.6787 = ?m.6787 : Prop
+  ?m.8418 = ?m.8418 : Prop
 but is expected to have type
   UCode.codeT =[sameExtension] UCode.codeT' : Prop
-RelativeIdentity.lean:267:43: error: application type mismatch
-  criterionOf carrierOf
-argument
-  carrierOf
-has type
-  Ty → Type : Type 1
-but is expected to have type
-  Ty → ?m.7056 : Type
-RelativeIdentity.lean:271:3: error: application type mismatch
+RelativeIdentity.lean:282:4: warning: declaration uses 'sorry'
+RelativeIdentity.lean:286:3: error: application type mismatch
   And.intro rfl
 argument
   rfl
 has type
-  ?m.7161 = ?m.7161 : Prop
+  ?m.8838 = ?m.8838 : Prop
 but is expected to have type
   Ty.Teacher =[sameCarrier] Ty.Student : Prop
-'same_writing_not_same_ink' does not depend on any axioms
-'substitutivity_fails_outside' does not depend on any axioms
+'same_writing_not_same_ink' depends on axioms: [sorryAx]
+'substitutivity_fails_outside' depends on axioms: [sorryAx]
+'sameInk_coincides_with_identity' depends on axioms: [sorryAx]
+'criteria_differ' depends on axioms: [sorryAx]
 'socrates_retypes' does not depend on any axioms
 'lenses_disagree' does not depend on any axioms
 'identity_of_types_not_absolute' depends on axioms: [sorryAx]
 'extension_not_degenerate' depends on axioms: [sorryAx]
 'leibniz_fails_for_types' depends on axioms: [sorryAx]
 'teacher_student_same_carrier_not_same' depends on axioms: [sorryAx]
+AXIOMS_EXIT=1

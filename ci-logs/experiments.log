@@ -5,3 +5,20 @@ No directory 'RelativeIdentity' or file 'RelativeIdentity.olean' in the search p
 ././.lake/build/lib
 /home/runner/.elan/toolchains/leanprover--lean4---v4.16.0/lib/lean
 /home/runner/.elan/toolchains/leanprover--lean4---v4.16.0/lib/lean
+EXPERIMENTS_EXIT=1
+
+$ probe D: cases on Unit = Bool
+/tmp/probeD.lean:1:31: error: dependent elimination failed, failed to solve equation
+  Bool = PUnit
+PROBE_D_EXIT=1
+
+$ probe F: nomatch on Unit = Bool
+/tmp/probeF.lean:1:40: error: missing cases:
+_
+PROBE_F_EXIT=1
+
+$ probe E: decide on Unit = Bool
+/tmp/probeE.lean:2:2: error: failed to synthesize
+  Decidable ¬Unit = Bool
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+PROBE_E_EXIT=1
