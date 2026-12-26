@@ -1,11 +1,5 @@
 $ lake env lean experiments.lean
-experiments.lean:9:0: error: unknown module prefix 'RelativeIdentity'
-
-No directory 'RelativeIdentity' or file 'RelativeIdentity.olean' in the search path entries:
-././.lake/build/lib
-/home/runner/.elan/toolchains/leanprover--lean4---v4.16.0/lib/lean
-/home/runner/.elan/toolchains/leanprover--lean4---v4.16.0/lib/lean
-EXPERIMENTS_EXIT=1
+EXPERIMENTS_EXIT=0
 
 $ probe D: cases on Unit = Bool
 /tmp/probeD.lean:1:31: error: dependent elimination failed, failed to solve equation

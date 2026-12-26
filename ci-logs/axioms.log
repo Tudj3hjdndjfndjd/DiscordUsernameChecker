@@ -2,94 +2,14 @@ $ lean --version
 Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
 
 $ lake env lean RelativeIdentity.lean  (re-run to capture #print axioms)
-RelativeIdentity.lean:60:63: error: application type mismatch
-  Sortal ι
-argument
-  ι
-has type
-  Type u : Type (u + 1)
-but is expected to have type
-  Type : Type 1
-RelativeIdentity.lean:68:8: warning: declaration uses 'sorry'
-RelativeIdentity.lean:105:4: warning: declaration uses 'sorry'
-RelativeIdentity.lean:108:4: warning: declaration uses 'sorry'
-RelativeIdentity.lean:111:75: error: type mismatch
-  rfl
-has type
-  ?m.4002 = ?m.4002 : Prop
-but is expected to have type
-  Copy.left =[sameWriting] Copy.right : Prop
-RelativeIdentity.lean:122:4: error: tactic 'rfl' failed, the left-hand side
-  Copy.left
-is not definitionally equal to the right-hand side
-  Copy.right
-case left
-⊢ Copy.left =[sameWriting] Copy.right
-RelativeIdentity.lean:124:25: error: application type mismatch
-  left_not_right h
-argument
-  h
-has type
-  Copy.left =[sameInk] Copy.right : Prop
-but is expected to have type
-  inkOf Copy.left = inkOf Copy.right : Prop
-RelativeIdentity.lean:128:8: warning: declaration uses 'sorry'
-RelativeIdentity.lean:144:52: error: application type mismatch
-  (h Copy.left Copy.right).mp rfl
-argument
-  rfl
-has type
-  ?m.4735 = ?m.4735 : Prop
-but is expected to have type
-  Copy.left =[sameWriting] Copy.right : Prop
-RelativeIdentity.lean:153:39: error: application type mismatch
-  And.intro rfl
-argument
-  rfl
-has type
-  ?m.4999 = ?m.4999 : Prop
-but is expected to have type
-  Copy.left =[sameWriting] Copy.right : Prop
-RelativeIdentity.lean:241:4: warning: declaration uses 'sorry'
-RelativeIdentity.lean:252:20: error: application type mismatch
-  And.intro rfl
-argument
-  rfl
-has type
-  ?m.8177 = ?m.8177 : Prop
-but is expected to have type
-  UCode.codeT =[sameExtension] UCode.codeT' : Prop
-RelativeIdentity.lean:261:52: error: type mismatch
-  h
-has type
-  UCode.codeT =[sameExtension] UCode.codeF : Prop
-but is expected to have type
-  ElT UCode.codeT = ElT UCode.codeF : Prop
-RelativeIdentity.lean:271:29: error: application type mismatch
-  And.intro rfl
-argument
-  rfl
-has type
-  ?m.8418 = ?m.8418 : Prop
-but is expected to have type
-  UCode.codeT =[sameExtension] UCode.codeT' : Prop
-RelativeIdentity.lean:282:4: warning: declaration uses 'sorry'
-RelativeIdentity.lean:286:3: error: application type mismatch
-  And.intro rfl
-argument
-  rfl
-has type
-  ?m.8838 = ?m.8838 : Prop
-but is expected to have type
-  Ty.Teacher =[sameCarrier] Ty.Student : Prop
-'same_writing_not_same_ink' depends on axioms: [sorryAx]
-'substitutivity_fails_outside' depends on axioms: [sorryAx]
-'sameInk_coincides_with_identity' depends on axioms: [sorryAx]
-'criteria_differ' depends on axioms: [sorryAx]
+'same_writing_not_same_ink' does not depend on any axioms
+'substitutivity_fails_outside' does not depend on any axioms
+'sameInk_coincides_with_identity' does not depend on any axioms
+'criteria_differ' does not depend on any axioms
 'socrates_retypes' does not depend on any axioms
 'lenses_disagree' does not depend on any axioms
-'identity_of_types_not_absolute' depends on axioms: [sorryAx]
-'extension_not_degenerate' depends on axioms: [sorryAx]
-'leibniz_fails_for_types' depends on axioms: [sorryAx]
-'teacher_student_same_carrier_not_same' depends on axioms: [sorryAx]
-AXIOMS_EXIT=1
+'identity_of_types_not_absolute' does not depend on any axioms
+'extension_not_degenerate' does not depend on any axioms
+'leibniz_fails_for_types' does not depend on any axioms
+'teacher_student_same_carrier_not_same' does not depend on any axioms
+AXIOMS_EXIT=0
