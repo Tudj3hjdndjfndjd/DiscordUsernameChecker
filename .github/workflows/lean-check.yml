@@ -5,34 +5,68 @@ on: [push, workflow_dispatch]
 jobs:
   verify:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build and check RelativeIdentity.lean
-        uses: leanprover/lean-action@v1
-        with:
-          lake-package-directory: lean-check
-          build: true
-          test: false
-          lint: false
+      - name: Install elan and Lean toolchain
+        run: |
+          curl -sSfL https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.16.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      - name: Experiments on absoluteness of type-identity
+      - name: Build and check RelativeIdentity.lean
         run: |
           cd lean-check
-          echo "=== experiments.lean ==="
-          lake env lean experiments.lean && echo "experiments: COMPILES" || echo "experiments: FAILED"
-          echo "=== probe D: cases on Unit = Bool ==="
-          printf 'example : Not (Unit = Bool) := by\n  intro h\n  cases h\n' > /tmp/probeD.lean
-          lean /tmp/probeD.lean && echo "probe D: COMPILES" || echo "probe D: FAILED"
-          echo "=== probe F: nomatch on Unit = Bool ==="
-          printf 'example : Not (Unit = Bool) := fun h => nomatch h\n' > /tmp/probeF.lean
-          lean /tmp/probeF.lean && echo "probe F: COMPILES" || echo "probe F: FAILED"
-          echo "=== probe E: decide on Unit = Bool ==="
-          printf 'example : Not (Unit = Bool) := by\n  decide\n' > /tmp/probeE.lean
-          lean /tmp/probeE.lean && echo "probe E: COMPILES" || echo "probe E: FAILED"
-        continue-on-error: true
+          { echo "\$ lake build"
+            lake build
+            echo "BUILD_EXIT=$?"
+          } 2>&1 | tee build.log
+
+      - name: Experiments and probes
+        run: |
+          cd lean-check
+          {
+            echo "\$ lake env lean experiments.lean"
+            lake env lean experiments.lean
+            echo "EXPERIMENTS_EXIT=$?"
+            echo
+            echo "\$ probe D: cases on Unit = Bool"
+            printf 'example : Not (Unit = Bool) := by\n  intro h\n  cases h\n' > /tmp/probeD.lean
+            lean /tmp/probeD.lean
+            echo "PROBE_D_EXIT=$?"
+            echo
+            echo "\$ probe F: nomatch on Unit = Bool"
+            printf 'example : Not (Unit = Bool) := fun h => nomatch h\n' > /tmp/probeF.lean
+            lean /tmp/probeF.lean
+            echo "PROBE_F_EXIT=$?"
+            echo
+            echo "\$ probe E: decide on Unit = Bool"
+            printf 'example : Not (Unit = Bool) := by\n  decide\n' > /tmp/probeE.lean
+            lean /tmp/probeE.lean
+            echo "PROBE_E_EXIT=$?"
+          } 2>&1 | tee experiments.log
 
       - name: Axiom footprint
         run: |
           cd lean-check
-          lake env lean RelativeIdentity.lean
+          { echo "\$ lean --version"
+            lean --version
+            echo
+            echo "\$ lake env lean RelativeIdentity.lean  (re-run to capture #print axioms)"
+            lake env lean RelativeIdentity.lean
+            echo "AXIOMS_EXIT=$?"
+          } 2>&1 | tee axioms.log
+
+      - name: Publish logs back to the branch
+        if: always()
+        run: |
+          git config user.name "lean-ci-bot"
+          git config user.email "lean-ci-bot@users.noreply.github.com"
+          mkdir -p ci-logs
+          cp lean-check/build.log lean-check/experiments.log lean-check/axioms.log ci-logs/ 2>/dev/null || true
+          { lean --version; echo; uname -a; } > ci-logs/environment.log 2>&1 || true
+          git add ci-logs
+          git commit -m "ci: record verification logs [skip ci]" || true
+          git push
